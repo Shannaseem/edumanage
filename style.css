@@ -1,0 +1,901 @@
+/* Reset and global styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #3b82f6; /* Blue for buttons, nav */
+  --secondary-color: #ec4899; /* Pink for highlights */
+  --background-color: #ffffff; /* Clean white background */
+  --accent-color: #f59e0b; /* Golden yellow for cards, delete buttons */
+  --success-color: #22c55e; /* Green for success states */
+  --danger-color: #ef4444; /* Red for errors */
+  --card-background: #f9fafb; /* Soft gray-white for cards */
+  --text-color: #1f2937; /* Dark gray-blue for text */
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  --border-radius: 12px;
+  --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Dark mode variables */
+  --primary-color-dark: #60a5fa; /* Lighter blue */
+  --secondary-color-dark: #f472b6; /* Lighter pink */
+  --background-color-dark: #1f2937; /* Dark gray-blue */
+  --accent-color-dark: #f59e0b; /* Golden yellow */
+  --success-color-dark: #4ade80; /* Lighter green */
+  --danger-color-dark: #f87171; /* Lighter red */
+  --card-background-dark: #374151; /* Darker gray for cards */
+  --text-color-dark: #f3f4f6; /* Light gray for text */
+  --shadow-dark: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.7;
+  background: linear-gradient(
+    135deg,
+    var(--background-color),
+    #e5e7eb 50%,
+    #dbeafe
+  );
+  color: var(--text-color);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+body.dark-mode {
+  background: linear-gradient(
+    135deg,
+    var(--background-color-dark),
+    #111827 50%,
+    #1e3a8a
+  );
+  color: var(--text-color-dark);
+}
+
+#app {
+  max-width: 900px;
+  width: 100%;
+  background: linear-gradient(135deg, var(--card-background), #eff6ff);
+  padding: 30px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  overflow-y: auto;
+  animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+body.dark-mode #app {
+  background: linear-gradient(135deg, var(--card-background-dark), #1e3a8a);
+  box-shadow: var(--shadow-dark);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#headerControls {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 15px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 2.5em;
+  font-weight: 700;
+  background: linear-gradient(
+    45deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 25px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+body.dark-mode h1 {
+  background: linear-gradient(
+    45deg,
+    var(--primary-color-dark),
+    var(--secondary-color-dark)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 5px rgba(59, 130, 246, 0.5),
+      0 0 10px rgba(236, 72, 153, 0.3);
+  }
+  to {
+    text-shadow: 0 0 10px rgba(59, 130, 246, 0.7),
+      0 0 20px rgba(236, 72, 153, 0.5);
+  }
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 25px;
+  padding: 25px;
+  background: linear-gradient(
+    135deg,
+    rgba(249, 250, 251, 0.8),
+    rgba(255, 255, 255, 0.5)
+  );
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: var(--transition);
+  animation: fadeInForm 1s ease-out;
+}
+
+body.dark-mode form {
+  background: linear-gradient(
+    135deg,
+    rgba(55, 65, 81, 0.8),
+    rgba(31, 41, 55, 0.5)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow-dark);
+}
+
+form:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode form:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+}
+
+@keyframes fadeInForm {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+label {
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--text-color);
+  position: relative;
+  transition: var(--transition);
+}
+
+body.dark-mode label {
+  color: var(--text-color-dark);
+}
+
+label::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  transition: width 0.3s ease;
+}
+
+body.dark-mode label::after {
+  background: linear-gradient(
+    90deg,
+    var(--primary-color-dark),
+    var(--secondary-color-dark)
+  );
+}
+
+label:hover::after {
+  width: 100%;
+}
+
+input,
+select {
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  border: 2px solid transparent;
+  border-radius: var(--border-radius);
+  width: 100%;
+  max-width: 320px;
+  background: linear-gradient(135deg, #f9fafb, #eff6ff);
+  color: var(--text-color);
+  transition: var(--transition);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  will-change: transform, box-shadow;
+}
+
+body.dark-mode input,
+body.dark-mode select {
+  background: linear-gradient(135deg, #374151, #1e3a8a);
+  color: var(--text-color-dark);
+  border: 2px solid transparent;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.5);
+  transform: scale(1.02);
+}
+
+body.dark-mode input:focus,
+body.dark-mode select:focus {
+  border-color: var(--primary-color-dark);
+  box-shadow: 0 0 12px rgba(96, 165, 250, 0.5);
+}
+
+select option {
+  background: #f9fafb;
+  color: var(--text-color);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+body.dark-mode select option {
+  background: #374151;
+  color: var(--text-color-dark);
+}
+
+form button {
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  background: linear-gradient(
+    45deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  width: 240px;
+  align-self: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  will-change: transform;
+}
+
+body.dark-mode form button {
+  background: linear-gradient(
+    45deg,
+    var(--primary-color-dark),
+    var(--secondary-color-dark)
+  );
+}
+
+form button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+form button:hover::before {
+  left: 100%;
+}
+
+form button:hover {
+  transform: scale(1.05) rotate(2deg);
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
+}
+
+body.dark-mode form button:hover {
+  box-shadow: 0 8px 24px rgba(96, 165, 250, 0.4);
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 15px;
+  margin-top: 25px;
+  background: transparent;
+}
+
+th,
+td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: none;
+}
+
+th.id-column {
+  width: 160px;
+}
+
+th.checkbox-column,
+td.checkbox-column {
+  width: 50px;
+  text-align: center;
+}
+
+th {
+  background: linear-gradient(
+    90deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  color: white;
+  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+  animation: gradientShift 5s ease infinite;
+}
+
+body.dark-mode th {
+  background: linear-gradient(
+    90deg,
+    var(--primary-color-dark),
+    var(--secondary-color-dark)
+  );
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+td {
+  background: linear-gradient(
+    135deg,
+    rgba(249, 250, 251, 0.9),
+    rgba(255, 255, 255, 0.7)
+  );
+  box-shadow: var(--shadow);
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+  animation: fadeInRow 0.5s ease-out;
+}
+
+body.dark-mode td {
+  background: linear-gradient(
+    135deg,
+    rgba(55, 65, 81, 0.9),
+    rgba(31, 41, 55, 0.7)
+  );
+  box-shadow: var(--shadow-dark);
+}
+
+td:hover {
+  background: linear-gradient(135deg, #dbeafe, #f9fafb);
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode td:hover {
+  background: linear-gradient(135deg, #4b5563, #374151);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+}
+
+@keyframes fadeInRow {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+td button {
+  padding: 8px 16px;
+  margin-right: 10px;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
+}
+
+/* Specific styling for Edit button */
+td button:nth-child(1) {
+  background: linear-gradient(45deg, var(--secondary-color), #f9a8d4);
+  color: white;
+}
+
+body.dark-mode td button:nth-child(1) {
+  background: linear-gradient(45deg, var(--secondary-color-dark), #fbb6ce);
+}
+
+td button:nth-child(1):hover {
+  background: linear-gradient(45deg, #db2777, var(--secondary-color));
+  transform: scale(1.1) rotate(3deg);
+  box-shadow: 0 8px 24px rgba(236, 72, 153, 0.4);
+}
+
+body.dark-mode td button:nth-child(1):hover {
+  background: linear-gradient(45deg, #ec4899, var(--secondary-color-dark));
+  box-shadow: 0 8px 24px rgba(244, 114, 182, 0.4);
+}
+
+/* Specific styling for Delete button */
+td button:nth-child(2) {
+  background: linear-gradient(45deg, var(--accent-color), #fbbf24);
+  color: white;
+}
+
+body.dark-mode td button:nth-child(2) {
+  background: linear-gradient(45deg, var(--accent-color-dark), #fbbf24);
+}
+
+td button:nth-child(2):hover {
+  background: linear-gradient(45deg, #d97706, var(--accent-color));
+  transform: scale(1.1) rotate(3deg);
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.4);
+}
+
+body.dark-mode td button:nth-child(2):hover {
+  background: linear-gradient(45deg, #d97706, var(--accent-color-dark));
+}
+
+/* Modal styling */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(8px);
+  animation: fadeInModal 0.5s ease-out;
+}
+
+@keyframes fadeInModal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-content {
+  background: linear-gradient(
+    135deg,
+    rgba(249, 250, 251, 0.85),
+    rgba(255, 255, 255, 0.6)
+  );
+  padding: 30px;
+  border-radius: var(--border-radius);
+  width: 90%;
+  max-width: 500px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  animation: popIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.dark-mode .modal-content {
+  background: linear-gradient(
+    135deg,
+    rgba(55, 65, 81, 0.85),
+    rgba(31, 41, 55, 0.6)
+  );
+  box-shadow: var(--shadow-dark);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 28px;
+  cursor: pointer;
+  color: #6b7280;
+  transition: var(--transition);
+}
+
+body.dark-mode .close {
+  color: #a1a1aa;
+}
+
+.close:hover {
+  color: var(--secondary-color);
+  transform: rotate(180deg) scale(1.2);
+}
+
+body.dark-mode .close:hover {
+  color: var(--secondary-color-dark);
+}
+
+#editForm {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#editForm button {
+  background: linear-gradient(
+    45deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  padding: 14px;
+  width: 100%;
+  font-weight: 600;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+}
+
+body.dark-mode #editForm button {
+  background: linear-gradient(
+    45deg,
+    var(--primary-color-dark),
+    var(--secondary-color-dark)
+  );
+}
+
+#editForm button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+#editForm button:hover::before {
+  left: 100%;
+}
+
+#editForm button:hover {
+  transform: scale(1.05) rotate(2deg);
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
+}
+
+body.dark-mode #editForm button:hover {
+  box-shadow: 0 8px 24px rgba(96, 165, 250, 0.4);
+}
+
+/* Error message styling */
+.error {
+  color: var(--danger-color);
+  font-size: 14px;
+  margin-top: 5px;
+  min-height: 20px;
+  animation: shake 0.3s ease;
+}
+
+body.dark-mode .error {
+  color: var(--danger-color-dark);
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+/* Table controls styling */
+#tableControls {
+  display: flex;
+  gap: 8px; /* Reduced gap */
+  margin-bottom: 20px;
+  align-items: center;
+  flex-wrap: nowrap; /* Force single line */
+}
+
+#tableControls button {
+  padding: 8px 12px; /* Reduced padding */
+  font-size: 13px; /* Reduced font size */
+  font-weight: 600;
+  background: linear-gradient(
+    45deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  min-width: 100px; /* Reduced min-width */
+  white-space: nowrap; /* Prevent text wrapping */
+  flex-shrink: 1; /* Allow slight shrinking if needed */
+  flex-grow: 0; /* Prevent growing */
+}
+
+body.dark-mode #tableControls button {
+  background: linear-gradient(
+    45deg,
+    var(--primary-color-dark),
+    var(--secondary-color-dark)
+  );
+}
+
+#tableControls button#deleteSelected {
+  background: linear-gradient(45deg, var(--accent-color), #fbbf24);
+}
+
+body.dark-mode #tableControls button#deleteSelected {
+  background: linear-gradient(45deg, var(--accent-color-dark), #fbbf24);
+}
+
+#tableControls button:hover {
+  transform: scale(1.05) rotate(2deg);
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
+}
+
+body.dark-mode #tableControls button:hover {
+  box-shadow: 0 8px 24px rgba(96, 165, 250, 0.4);
+}
+
+#tableControls button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+#tableControls button:hover::before {
+  left: 100%;
+}
+
+#toggleDarkMode {
+  padding: 8px 12px; /* Reduced padding */
+  font-size: 13px; /* Reduced font size */
+  font-weight: 600;
+  background: linear-gradient(45deg, #6b7280, var(--primary-color));
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  min-width: 100px; /* Reduced min-width */
+  white-space: nowrap; /* Prevent text wrapping */
+  flex-shrink: 1; /* Allow slight shrinking if needed */
+  flex-grow: 0; /* Prevent growing */
+}
+
+body.dark-mode #toggleDarkMode {
+  background: linear-gradient(45deg, #a1a1aa, var(--secondary-color-dark));
+  box-shadow: 0 4px 12px rgba(244, 114, 182, 0.3);
+}
+
+#toggleDarkMode::before {
+  content: "Dark Mode";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+body.dark-mode #toggleDarkMode::before {
+  opacity: 0;
+}
+
+#toggleDarkMode::after {
+  content: "Light Mode";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+body.dark-mode #toggleDarkMode::after {
+  opacity: 1;
+}
+
+#toggleDarkMode:hover::before,
+#toggleDarkMode:hover::after {
+  opacity: 0.8;
+}
+
+#toggleDarkMode:hover {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.5);
+}
+
+body.dark-mode #toggleDarkMode:hover {
+  box-shadow: 0 8px 24px rgba(244, 114, 182, 0.5);
+}
+
+#tableControls select {
+  padding: 8px; /* Reduced padding */
+  font-size: 13px; /* Reduced font size */
+  font-weight: 600;
+  max-width: 120px; /* Reduced max-width */
+  background: linear-gradient(
+    45deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  min-width: 120px; /* Reduced min-width */
+  white-space: nowrap; /* Prevent text wrapping */
+  flex-shrink: 1; /* Allow slight shrinking if needed */
+  flex-grow: 0; /* Prevent growing */
+}
+
+body.dark-mode #tableControls select {
+  background: linear-gradient(
+    45deg,
+    var(--primary-color-dark),
+    var(--secondary-color-dark)
+  );
+  box-shadow: 0 4px 12px rgba(244, 114, 182, 0.3);
+}
+
+#tableControls select:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
+}
+
+body.dark-mode #tableControls select:hover {
+  box-shadow: 0 8px 24px rgba(244, 114, 182, 0.4);
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+  #app {
+    padding: 20px;
+    height: auto;
+    min-height: 100vh;
+  }
+  input,
+  select,
+  form button,
+  #tableControls button,
+  #toggleDarkMode {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    font-size: 12px; /* Further reduced font size */
+  }
+  #headerControls {
+    justify-content: center;
+  }
+  #tableControls {
+    flex-wrap: nowrap; /* Maintain single line */
+  }
+  #tableControls button,
+  #toggleDarkMode,
+  #tableControls select {
+    padding: 6px 10px; /* Further reduced padding */
+    min-width: 90px; /* Further reduced min-width */
+    flex-shrink: 1; /* Allow slight shrinking */
+    flex-grow: 0; /* Prevent growing */
+  }
+  table {
+    font-size: 13px;
+  }
+  th,
+  td {
+    padding: 10px;
+  }
+  th.id-column {
+    width: 120px;
+  }
+  th.checkbox-column,
+  td.checkbox-column {
+    width: 40px;
+  }
+  td button {
+    width: 100%;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+  .modal-content {
+    width: 95%;
+    padding: 20px;
+  }
+  h1 {
+    font-size: 2em;
+  }
+}

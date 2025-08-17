@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduManage - Student Management System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="headerControls">
+        <button id="toggleDarkMode"></button>
+      </div>
+      <h1>EduManage - Student Management System</h1>
+
+      <form id="studentForm">
+        <label for="studentName">Student Name:</label>
+        <input type="text" id="studentName" required />
+        <label for="studentEmail">Email:</label>
+        <input type="email" id="studentEmail" required />
+        <label for="studentGrade">Grade (1-12):</label>
+        <input type="number" id="studentGrade" min="1" max="12" />
+        <div id="addErrorMsg" class="error"></div>
+        <button type="submit">Add Student</button>
+      </form>
+
+      <div id="tableControls">
+        <input type="text" id="searchStudent" placeholder="Search by Name:" />
+        <select id="gradeFilter">
+          <option value="all">All Grades</option>
+          <option value="1">Grade 1</option>
+          <option value="2">Grade 2</option>
+          <option value="3">Grade 3</option>
+          <option value="4">Grade 4</option>
+          <option value="5">Grade 5</option>
+          <option value="6">Grade 6</option>
+          <option value="7">Grade 7</option>
+          <option value="8">Grade 8</option>
+          <option value="9">Grade 9</option>
+          <option value="10">Grade 10</option>
+          <option value="11">Grade 11</option>
+          <option value="12">Grade 12</option>
+        </select>
+        <button id="sortName">Sort by Name</button>
+        <button id="sortGrade">Sort by Grade</button>
+        <button id="deleteSelected">Delete Selected</button>
+      </div>
+
+      <table id="studentTable">
+        <thead>
+          <tr>
+            <th><input type="checkbox" id="selectAll" /></th>
+            <th class="id-column">ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Grade</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="studentList"></tbody>
+      </table>
+
+      <div id="editModal" class="modal">
+        <div class="modal-content">
+          <span class="close">&times;</span>
+          <h2>Edit Student</h2>
+          <form id="editForm">
+            <label for="editName">Name:</label>
+            <input type="text" id="editName" required />
+            <label for="editEmail">Email:</label>
+            <input type="email" id="editEmail" required />
+            <label for="editGrade">Grade (1-12):</label>
+            <input type="number" id="editGrade" min="1" max="12" />
+            <div id="editErrorMsg" class="error"></div>
+            <button type="submit">Save Changes</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
